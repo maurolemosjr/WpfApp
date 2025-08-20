@@ -11,10 +11,10 @@ namespace WpfApp.Services
         // Arquivo de Configuração para informar os Paths dos arquivos json
         public ConfiguracaoService() {
             
-            CaminhoFileJsonPedido = @"C:\Users\mauro\source\repos\TesteBenner\TesteBenner\Data\Pedidos.json";
-            CaminhoFileJsonPessoa = @"C:\Users\mauro\source\repos\TesteBenner\TesteBenner\Data\Pessoas.json";
-            CaminhoFileJsonProduto = @"C:\Users\mauro\source\repos\TesteBenner\TesteBenner\Data\Produtos.json";
-            CaminhoFileJsonContador = @"C:\Users\mauro\source\repos\TesteBenner\TesteBenner\Data\Contadores.json";
+            CaminhoFileJsonPedido = @"C:\Data\Pedidos.json";
+            CaminhoFileJsonPessoa = @"C:\Data\Pessoas.json";
+            CaminhoFileJsonProduto = @"C:\Data\Produtos.json";
+            CaminhoFileJsonContador = @"C:\Data\Contadores.json";
         }    
         public string CaminhoFileJsonPessoa { get; private set; }
         public string CaminhoFileJsonPedido { get; private set; }
