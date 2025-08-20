@@ -1,0 +1,28 @@
+﻿<Window x:Class="WpfApp.Views.CadPedidoProduto"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp.Views"
+        mc:Ignorable="d"
+        Title="CadPedidoProduto" Height="283" Width="579">
+    <Grid>
+        <Label Content="Nome Produto" HorizontalAlignment="Left" Margin="20,43,0,0" VerticalAlignment="Top" Width="90"/>
+        <TextBox x:Name="txtProdutoFiltro" HorizontalAlignment="Left" Margin="115,43,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="213"/>
+        <Button x:Name="btnPesquisar" Content="Pesquisar" HorizontalAlignment="Left" Margin="352,21,0,0" VerticalAlignment="Top" Width="62" Height="23" Click="btnPesquisar_Click"/>
+        <Button x:Name="btnOK" Content="Ok" HorizontalAlignment="Left" Margin="419,21,0,0" VerticalAlignment="Top" Width="57" Click="Button_Click" Height="23"/>
+        <Button x:Name="btnFechar" Content="Fechar" HorizontalAlignment="Left" Margin="481,21,0,0" VerticalAlignment="Top" Height="23" Width="64" Click="btnFechar_Click"/>
+        <DataGrid x:Name="DataGridListaProdutos" HorizontalAlignment="Left" Height="126" Margin="26,79,0,0" VerticalAlignment="Top" Width="519"  ItemsSource="{Binding ActualHeight, ElementName=DataGridListaProdutos, Mode=OneWay}"  SelectionMode="Single" CanUserAddRows="False" SelectionChanged="DataGridListaProdutos_SelectionChanged" >
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Width="80"/>
+                <DataGridTextColumn Header="Produto" Width="300"/>
+                <DataGridTextColumn Header="Valor R$" Width="160"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <TextBox x:Name="txtQtde" HorizontalAlignment="Left" Margin="115,15,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="73" TextChanged="txtQtde_TextChanged"/>
+        <Label Content="Qtde" HorizontalAlignment="Left" Margin="74,10,0,0" VerticalAlignment="Top"/>
+        <Label Content="Total R$" HorizontalAlignment="Left" Margin="369,210,0,0" VerticalAlignment="Top"/>
+        <Label x:Name="lblTotal" Content="0,00" HorizontalAlignment="Left" Margin="463,210,0,0" VerticalAlignment="Top"/>
+
+    </Grid>
+</Window>

@@ -1,0 +1,20 @@
+[
+  {
+    "Id": 1,
+    "Nome": "Macarrão",
+    "Codigo": "12345678",
+    "Valor": 10.0
+  },
+  {
+    "Id": 2,
+    "Nome": "Arroz",
+    "Codigo": "12345344",
+    "Valor": 15.0
+  },
+  {
+    "Id": 3,
+    "Nome": "Feijão",
+    "Codigo": "334544",
+    "Valor": 8.50
+  }
+]

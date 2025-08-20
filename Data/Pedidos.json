@@ -1,0 +1,18 @@
+[
+  {
+    "Id": 1,
+    "PessoaId": 9,
+    "DataVenda": "2025-08-19",
+    "FormaPagamento": 1,
+    "Status": 1,
+    "ValorTotal": 10.0
+  },
+  {
+    "Id": 2,
+    "PessoaId": 9,
+    "DataVenda": "2025-08-19",
+    "FormaPagamento": 2,
+    "Status": 2,
+    "ValorTotal": 30.0
+  }
+]
