@@ -103,8 +103,24 @@ namespace WpfApp.Views
             {
                 var produto = (ViewModelProdutoGrid)selectedItem;
                 Calcular(produto);
+                
+                string erroMessage = "";
+                // Salvar Produto no Pedido
+               bool salvar = _windowPedido.pedidoService.SalvarPedidosProdutosItem(ref erroMessage, Convert.ToInt32(_windowPedido.txtPedidoId.Text),
+                    produto.Id, Convert.ToDecimal(txtQtde.Text), produto.Valor, Convert.ToDecimal(lblTotal.Content));
+                if (salvar) {
+                    _windowPedido.CarregarPedido(Convert.ToInt32(_windowPedido.txtPedidoId.Text));
+                    MessageBox.Show("Item Incluído com sucesso no Pedido");
+                }
+                else
+                {
+                    
+                    MessageBox.Show("Erro ao Incluir Produto no Pedido.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                
             }
-            //_windowPedido.
+            this.Close();   
+
         }
     }
 }

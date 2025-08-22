@@ -36,12 +36,12 @@
         <Label Content="Forma de Pagamento" HorizontalAlignment="Left" Margin="235,125,0,0" VerticalAlignment="Top"/>
         <ComboBox x:Name="cmbStatus" HorizontalAlignment="Left" Height="22" Margin="528,97,0,0" VerticalAlignment="Top" Width="94"/>
         <Label Content="Status" HorizontalAlignment="Left" Margin="580,70,0,0" VerticalAlignment="Top"/>
-        <Button Content="Salvar" HorizontalAlignment="Left" Margin="21,10,0,0" VerticalAlignment="Top"  Width="89" Height="35"/>
+        <Button x:Name="btnSalvar" Content="Salvar" HorizontalAlignment="Left" Margin="21,10,0,0" VerticalAlignment="Top"  Width="89" Height="35" Click="btnSalvar_Click"/>
         <Button x:Name="btnEscolherPessoa" Content="Escolher" HorizontalAlignment="Left" Margin="133,71,0,0" VerticalAlignment="Top" Width="54" Height="22" Click="btnEscolherPessoa_Click"/>
-        <Button Content="Cancelar" HorizontalAlignment="Left" Margin="115,10,0,0" VerticalAlignment="Top" Width="95"  Height="35"/>
+        <Button x:Name="btnCancelar" Content="Cancelar" HorizontalAlignment="Left" Margin="115,10,0,0" VerticalAlignment="Top" Width="95"  Height="35"/>
         <Button x:Name="btnFechar" Content="Fechar" HorizontalAlignment="Left" Margin="528,10,0,0" VerticalAlignment="Top" Width="94" Click="btnFechar_Click" Height="35"/>
         <Button x:Name="btnNovoProduto" Content="Novo" HorizontalAlignment="Left" Margin="22,379,0,0" VerticalAlignment="Top" Width="96" Click="btnNovoProduto_Click" Height="34"/>
-        <Button Content="Excluir" HorizontalAlignment="Left" Margin="124,379,0,0" VerticalAlignment="Top" Width="90" Height="34" Click="Button_Click"/>
+        <Button Content="Excluir" HorizontalAlignment="Left" Margin="124,379,0,0" VerticalAlignment="Top" Width="90" Height="34" />
         <Button Content="Alterar" HorizontalAlignment="Left" Margin="218,379,0,0" VerticalAlignment="Top"  Width="100" Height="34"/>
         <TextBlock x:Name="txtPedidoId" HorizontalAlignment="Left" Margin="22,92,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top"/>
 

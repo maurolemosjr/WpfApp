@@ -16,12 +16,41 @@ using WpfApp.ViewModels;
 
 namespace WpfApp.Services
 {
-    public class PedidoService : ConfiguracaoService   {        
-        
-       // public const string fileXMLPedidos = @"C:\Users\mauro\source\repos\WebConsultores\TesteBenner\TesteBenner\TesteBenner\Data\Pedidos.json";
-
+    public class PedidoService : ConfiguracaoService   {                
+     
         public PedidoService() { }
-        
+
+
+        // Lista Geral de Pedidos
+        public List<ViewModelPedidoGrid> ObterListaPedidosGeral()
+        {
+
+            List<ViewModelPedidoGrid> listaPedidos;
+            listaPedidos = new List<ViewModelPedidoGrid>();
+
+            //  Verifica se o arquivo existe e lê o conteúdo
+            if (File.Exists(CaminhoFileJsonPedido))
+            {
+                string jsonExistente = File.ReadAllText(CaminhoFileJsonPedido);
+                if (jsonExistente.Trim() != "")
+                {
+                    listaPedidos = JsonSerializer.Deserialize<List<ViewModelPedidoGrid>>(jsonExistente) ?? new List<ViewModelPedidoGrid>();
+                }
+            }
+            return listaPedidos
+                .Select(p => new ViewModelPedidoGrid()
+                {
+                    Id = p.Id,
+                    DataVenda = p.DataVenda,
+                    FormaPagamento = p.FormaPagamento,
+                    PessoaId = p.PessoaId,
+                    ValorTotal = p.ValorTotal,
+                    Status = p.Status
+
+                }).ToList();
+
+        }
+
         // Lista todos Registros do Json Pessoas.json
         public List<ViewModelPedidoGrid> ObterListaPedidos(int pessoaId) {                
 
@@ -47,8 +76,7 @@ namespace WpfApp.Services
                     ValorTotal = p.ValorTotal,
                     Status = p.Status                    
 
-                }).ToList();
-                     
+                }).ToList();                     
             
         }
 
@@ -103,6 +131,121 @@ namespace WpfApp.Services
 
         }
 
+        // Salva Pedido PedidosProdutos.json
+        public bool SalvarPedido(ref string erroMessage, ViewModelPedidoGrid Pedido)
+        {
+            bool passa = true;
+
+            // Validação Basica de Pedido ID
+            if (Pedido == null)
+            {
+                erroMessage += "Pedido Id Inválido " + Environment.NewLine;
+                passa = false;
+            }
+            ;
+
+            // Validação Basica de Produto ID
+            if (Pedido.PessoaId == -1)
+            {
+                erroMessage += "Produto Id Inválido " + Environment.NewLine;
+                passa = false;
+            }
+            ;
+
+            if (!passa)
+            {
+                return passa;
+            }
+            ;
+
+            try
+            {
+                List<ViewModelPedidoGrid> listaPedidos = ObterListaPedidosGeral();
+
+                // Cria a o Registro e transfere os dados 
+                ViewModelPedidoGrid pedido = new ViewModelPedidoGrid();
+                pedido.Id = Pedido.Id;
+                pedido.PessoaId = Pedido.PessoaId;
+                pedido.DataVenda = Pedido.DataVenda;
+                pedido.Status = Pedido.Status;
+                pedido.FormaPagamento = Pedido.FormaPagamento;
+                pedido.ValorTotal = Pedido.ValorTotal;
+
+                // Adiciona o Registro a Lista
+                listaPedidos.Add(pedido);              
+
+
+                string json = JsonSerializer.Serialize(listaPedidos, new JsonSerializerOptions { WriteIndented = true });
+                File.WriteAllText(CaminhoFileJsonPedido, json);
+                return true;
+            }
+            catch
+            {
+                erroMessage += "Erro ao Salvar Json " + Environment.NewLine;
+                return false;
+            }
+
+        }
+
+        // Salva PedidoProduto PedidosProdutos.json
+        public bool SalvarPedidosProdutosItem(ref string erroMessage, int PedidoId = -1, int ProdutoId = -1, decimal Quantidade = 0, decimal ValorUnitario = 0, decimal ValorTotal = 0 )
+        {
+            bool passa = true;            
+
+            // Validação Basica de Pedido ID
+            if (PedidoId  == -1)
+            {
+                erroMessage += "Pedido Id Inválido " + Environment.NewLine;
+                passa = false;
+            };
+
+            // Validação Basica de Produto ID
+            if (ProdutoId == -1)
+            {
+                erroMessage += "Produto Id Inválido " + Environment.NewLine;
+                passa = false;
+            };
+
+            if (!passa)
+            {
+                return passa;
+            }
+            ;
+
+            try
+            {                
+                List<ViewModelPedidoProdutoGrid> listaPedidosProdutos = ObterPedidoProdutosPorPedidoId(PedidoId).ToList();
+
+                // Cria a o Registro e transfere os dados 
+                ViewModelPedidoProdutoGrid pedidoProduto = new ViewModelPedidoProdutoGrid();
+                pedidoProduto.ProdutoId = ProdutoId;
+                pedidoProduto.PedidoId = PedidoId;
+                pedidoProduto.Quantidade = Quantidade;
+                pedidoProduto.Valor_Unitario = ValorUnitario;
+                pedidoProduto.Valor_Total = ValorTotal;
+
+                // Adiciona o Registro a Lista
+                listaPedidosProdutos.Add(pedidoProduto);
+
+                decimal valorTotal = 0;
+
+                foreach (var produtoTotaliza in listaPedidosProdutos)
+                {
+                    valorTotal += produtoTotaliza.Valor_Total;
+                }
+
+                string json = JsonSerializer.Serialize(listaPedidosProdutos, new JsonSerializerOptions { WriteIndented = true });
+                File.WriteAllText(CaminhoFileJsonPedidoProduto, json);
+                return true;              
+            }
+            catch
+            {
+                erroMessage += "Erro ao Salvar Json " + Environment.NewLine;
+                return false;
+            }            
+            
+        }
+
         // Cria novo código para a Sequencia Pessoa e salva a última sequencia
         public int NovoCodigoPedido()
         {
@@ -144,3 +287,4 @@ namespace WpfApp.Services
 
     }
 }
+

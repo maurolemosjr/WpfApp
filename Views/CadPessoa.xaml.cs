@@ -215,7 +215,10 @@ namespace WpfApp.Views
             // Cria Window de Pedido e Abre para Lançar o Pedido
             CadPedido CadPedidoWindow = new CadPedido(Convert.ToInt32(txtBlockId.Text),-1);
             
-            CadPedidoWindow.Show();
+            CadPedidoWindow.ShowDialog();
+            CarregaCadastro((ViewModelPessoaGrid)DataGridListaPessoas.SelectedItem);
+
+
         }
 
         private void btnFechar_Click(object sender, RoutedEventArgs e)
@@ -246,6 +249,12 @@ namespace WpfApp.Views
 
                 CadPedidoWindow.Show();
             }
+        }
+
+        private void btnNovoPedido_Click(object sender, RoutedEventArgs e)
+        {
+            // Reaproveitamento de código / Executa o metodo do Evento Click do Botão Novo Pedido
+            btnNovoPedidoTab.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         }
     }
 }

@@ -25,6 +25,9 @@ namespace WpfApp.Views
     {
         public PessoaService pessoaService { get; set; }
         public PedidoService pedidoService { get; set; }
+        public ProdutoService pedidoProdutoService { get; set; }
+
+        public bool NovoPedido { get; set; }
 
         // Limpar os Controles
         public void LimparCampos()
@@ -67,7 +70,9 @@ namespace WpfApp.Views
             // Cria os Serviços para Utilização dos Metodos 
             pessoaService = new PessoaService();
             pedidoService = new PedidoService();
-            InitializeComponent();           
+            pedidoProdutoService = new ProdutoService();
+
+        InitializeComponent();           
 
             LimparCampos();
 
@@ -75,6 +80,9 @@ namespace WpfApp.Views
             // Verifica Se foi Passado PedidoId
             if (PedidoId == -1)
             {
+                // Seta estado para novo pedido
+                NovoPedido = true;
+
                 txtPedidoId.Text = pedidoService.NovoCodigoPedido().ToString();
                 txtDataVenda.Text = DateTime.Now.Date.ToString("dd/MM/yyyy");
 
@@ -102,10 +110,19 @@ namespace WpfApp.Views
        
         private void btnNovoProduto_Click(object sender, RoutedEventArgs e)
         {
-            // Cria Window de CadPedidoProduto e passa a Window CadPedido como parametro para ser utilizada dentro da CadPedidoProduto
-            CadPedidoProduto CadPedidoProdutoWindow = new CadPedidoProduto(this);
-            // Abre a Window como Modal
-            CadPedidoProdutoWindow.ShowDialog();
+            if (!NovoPedido)
+            {
+                // Cria Window de CadPedidoProduto e passa a Window CadPedido como parametro para ser utilizada dentro da CadPedidoProduto
+                CadPedidoProduto CadPedidoProdutoWindow = new CadPedidoProduto(this);
+                // Abre a Window como Modal
+                CadPedidoProdutoWindow.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Salve o Pedido Primeiro", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+
+            }
+
 
         }
 
@@ -124,8 +141,23 @@ namespace WpfApp.Views
             selPessoaWindow.ShowDialog();
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        private void btnSalvar_Click(object sender, RoutedEventArgs e)
         {
+            // Salvar o Pedido
+            var pedido = new ViewModelPedidoGrid();
+            pedido.Id = Convert.ToInt32(txtPedidoId.Text);
+            pedido.DataVenda = txtDataVenda.Text;
+            pedido.PessoaId = Convert.ToInt32(txtPessoaId.Text);
+            pedido.Status = (EStatusPedido)cmbStatus.SelectedIndex;
+            pedido.FormaPagamento = (EFormaPagamentoPedido)cmbFormaPagamento.SelectedIndex;
+            pedido.ValorTotal = Convert.ToDecimal(lblValorTotal.Content);
+
+            string erroMessage = "";
+            bool salvar = pedidoService.SalvarPedido(ref erroMessage,pedido);
+            if (salvar)
+            {
+                MessageBox.Show("Pedido Salvo com Sucesso!", "Sucesso", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
 
         }
     }

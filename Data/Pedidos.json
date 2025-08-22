@@ -2,17 +2,37 @@
   {
     "Id": 1,
     "PessoaId": 9,
+    "Pessoa": null,
     "DataVenda": "19/08/2025",
+    "ValorTotal": 10.0,
     "FormaPagamento": 1,
-    "Status": 1,
-    "ValorTotal": 10.0
+    "Status": 1
   },
   {
     "Id": 2,
     "PessoaId": 9,
+    "Pessoa": null,
     "DataVenda": "19/08/2025",
+    "ValorTotal": 30.0,
     "FormaPagamento": 2,
-    "Status": 2,
-    "ValorTotal": 30.0
+    "Status": 2
+  },
+  {
+    "Id": 20,
+    "PessoaId": 10,
+    "Pessoa": null,
+    "DataVenda": "22/08/2025",
+    "ValorTotal": 0.00,
+    "FormaPagamento": 0,
+    "Status": 0
+  },
+  {
+    "Id": 21,
+    "PessoaId": 21,
+    "Pessoa": null,
+    "DataVenda": "22/08/2025",
+    "ValorTotal": 0.00,
+    "FormaPagamento": 0,
+    "Status": 0
   }
 ]
