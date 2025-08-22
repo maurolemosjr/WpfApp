@@ -8,7 +8,7 @@
         Title="MainWindow" Height="450" Width="541">
     <Grid Margin="-10,0,10,0">
 
-        <Button Margin="38,43,21,326" Click="Button_Click">
+        <Button Margin="38,43,21,326" Click="Button_Click" Background="#FFDDDDDD">
             <StackPanel Orientation="Horizontal">
                 <Image Source="/Resources/Pessoas.bmp" Width="32" Height="32" Margin="0,0,5,0"/>
                 <TextBlock Text="Pessoas"/>

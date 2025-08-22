@@ -25,11 +25,15 @@ namespace WpfApp.Views
     {
         
         public ProdutoService produtoService { get; set; }
-        public CadPedidoProduto()
+        private CadPedido _windowPedido;
+        public CadPedidoProduto(CadPedido windowPedido)
         {            
+            // Utiliza o servico Produto
             produtoService = new ProdutoService();
+            _windowPedido = windowPedido;
 
             InitializeComponent();
+
             // Limpa os Campos
             LimparCampos();
             // Carrega os Produtos na Grid
@@ -56,14 +60,7 @@ namespace WpfApp.Views
             DataGridListaProdutos.Columns.Clear();
             DataGridListaProdutos.ItemsSource = produtoService.ObterListaProdutos().Where(p => p.Nome.StartsWith(txtProdutoFiltro.Text));
             DataGridListaProdutos.IsReadOnly = true;
-        }
-
-
-
-        private void Button_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
+        }       
 
         private void btnPesquisar_Click(object sender, RoutedEventArgs e)
         {
@@ -95,6 +92,19 @@ namespace WpfApp.Views
         private void btnFechar_Click(object sender, RoutedEventArgs e)
         {
             this.Close();
+        }
+
+        private void btnOK_Click(object sender, RoutedEventArgs e)
+        {
+            // pega o item Produto selecionado da Grid de Produtos
+            var selectedItem = DataGridListaProdutos.SelectedItem;
+            // Se existir o item
+            if (selectedItem != null)
+            {
+                var produto = (ViewModelProdutoGrid)selectedItem;
+                Calcular(produto);
+            }
+            //_windowPedido.
         }
     }
 }

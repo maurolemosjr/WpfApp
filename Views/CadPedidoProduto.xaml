@@ -10,7 +10,7 @@
         <Label Content="Nome Produto" HorizontalAlignment="Left" Margin="20,43,0,0" VerticalAlignment="Top" Width="90"/>
         <TextBox x:Name="txtProdutoFiltro" HorizontalAlignment="Left" Margin="115,43,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="213"/>
         <Button x:Name="btnPesquisar" Content="Pesquisar" HorizontalAlignment="Left" Margin="352,21,0,0" VerticalAlignment="Top" Width="62" Height="23" Click="btnPesquisar_Click"/>
-        <Button x:Name="btnOK" Content="Ok" HorizontalAlignment="Left" Margin="419,21,0,0" VerticalAlignment="Top" Width="57" Click="Button_Click" Height="23"/>
+        <Button x:Name="btnOK" Content="Ok" HorizontalAlignment="Left" Margin="419,21,0,0" VerticalAlignment="Top" Width="57" Height="23" Click="btnOK_Click"/>
         <Button x:Name="btnFechar" Content="Fechar" HorizontalAlignment="Left" Margin="481,21,0,0" VerticalAlignment="Top" Height="23" Width="64" Click="btnFechar_Click"/>
         <DataGrid x:Name="DataGridListaProdutos" HorizontalAlignment="Left" Height="126" Margin="26,79,0,0" VerticalAlignment="Top" Width="519"  ItemsSource="{Binding ActualHeight, ElementName=DataGridListaProdutos, Mode=OneWay}"  SelectionMode="Single" CanUserAddRows="False" SelectionChanged="DataGridListaProdutos_SelectionChanged" >
             <DataGrid.Columns>

@@ -17,6 +17,8 @@ namespace WpfApp.ViewModels
         public int PessoaId { get;  set; }
         public Pessoa Pessoa { get;  set; }
 
+        public string DataVenda { get; set; } = DateTime.Now.ToString("dd/MM/yyyy");
+
         public decimal ValorTotal { get;  set; }
         public EFormaPagamentoPedido FormaPagamento { get;  set; } = EFormaPagamentoPedido.Nenhum;
 

@@ -5,32 +5,39 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp.Views"
         mc:Ignorable="d"
-        Title="CadPessoa" Height="335" Width="568" Initialized="FormCadPessoa_Initialized">
+        Title="CadPessoa" Height="335" Width="567" Initialized="FormCadPessoa_Initialized">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="49*"/>
-            <ColumnDefinition Width="226*"/>
+            <ColumnDefinition Width="101*"/>
+            <ColumnDefinition Width="46*"/>
+            <ColumnDefinition Width="23*"/>
+            <ColumnDefinition Width="12*"/>
+            <ColumnDefinition Width="48*"/>
+            <ColumnDefinition Width="57*"/>
+            <ColumnDefinition Width="280*"/>
         </Grid.ColumnDefinitions>
-        <TabControl x:Name="TabControlCadastro" Grid.ColumnSpan="2">
+        <TabControl x:Name="TabControlCadastro" Grid.ColumnSpan="7">
             <TabItem Header="Filtro">
                 <Grid x:Name="GridFiltroPessoa" Background="#FFE5E5E5">
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="34*"/>
-                        <ColumnDefinition Width="247*"/>
+                        <ColumnDefinition Width="68*"/>
+                        <ColumnDefinition Width="63*"/>
+                        <ColumnDefinition Width="431*"/>
                     </Grid.ColumnDefinitions>
-                    <TextBox x:Name="txtNomeFiltro" HorizontalAlignment="Left" Margin="22,22,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="171" Grid.ColumnSpan="2"/>
-                    <DataGrid x:Name="DataGridListaPessoas" HorizontalAlignment="Left" Height="215" Margin="22,47,0,0" VerticalAlignment="Top" Width="503"  ItemsSource="{Binding ActualHeight, ElementName=DataGridListaPessoas, Mode=OneWay}" MouseDoubleClick="DataGridListaPessoas_MouseDoubleClick" SelectionMode="Single" CanUserAddRows="False" Grid.ColumnSpan="2" >
+                    <TextBox x:Name="txtNomeFiltro" HorizontalAlignment="Left" Margin="22,22,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="138" Grid.ColumnSpan="3"/>
+                    <DataGrid x:Name="DataGridListaPessoas" HorizontalAlignment="Left" Height="215" Margin="22,47,0,0" VerticalAlignment="Top" Width="529"  ItemsSource="{Binding ActualHeight, ElementName=DataGridListaPessoas, Mode=OneWay}" MouseDoubleClick="DataGridListaPessoas_MouseDoubleClick" SelectionMode="Single" CanUserAddRows="False" Grid.ColumnSpan="3" >
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Id" Width="80"/>
                             <DataGridTextColumn Header="Nome" Width="300"/>
                             <DataGridTextColumn Header="Cpf" Width="160"/>
                         </DataGrid.Columns>
                     </DataGrid>
-                    <Button x:Name="BtnPesquisar" Content="Pesquisar" HorizontalAlignment="Left" Height="33" Margin="262,9,0,0" VerticalAlignment="Top" Width="90" Click="Button_Click_Pesquisar" Grid.Column="1"/>
-                    <Button x:Name="btnNovo" Content="Novo" HorizontalAlignment="Left" Margin="369,9,0,0" VerticalAlignment="Top" Width="88" Click="Button_ClickNovo" Height="33" Grid.Column="1"/>
-                    <TextBox x:Name="txtCPFFiltro" HorizontalAlignment="Left" Margin="130,23,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" Grid.Column="1"/>
-                    <Label Content="Nome" HorizontalAlignment="Left" Height="24" Margin="22,-2,0,0" VerticalAlignment="Top" Width="138" Grid.ColumnSpan="2"/>
-                    <Label Content="Cpf" HorizontalAlignment="Left" Margin="130,-4,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.661,0.465" Grid.Column="1"/>
+                    <Button x:Name="BtnPesquisar" Content="Pesquisar" HorizontalAlignment="Center" Height="33" Margin="0,10,0,0" VerticalAlignment="Top" Width="71" Click="Button_Click_Pesquisar" Grid.Column="2"/>
+                    <Button x:Name="btnNovo" Content="Novo" HorizontalAlignment="Left" Margin="260,10,0,0" VerticalAlignment="Top" Width="68" Click="Button_ClickNovo" Height="33" Grid.Column="2"/>
+                    <TextBox x:Name="txtCPFFiltro" HorizontalAlignment="Left" Margin="38,22,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="120" Grid.Column="2"/>
+                    <Label Content="Nome" HorizontalAlignment="Left" Height="24" Margin="22,-2,0,0" VerticalAlignment="Top" Width="138" Grid.ColumnSpan="3"/>
+                    <Label Content="Cpf" HorizontalAlignment="Left" Margin="38,-2,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.661,0.465" Grid.Column="2"/>
+                    <Button x:Name="btnFechar" Grid.Column="2" Content="Fechar" HorizontalAlignment="Left" Height="32" Margin="333,11,0,0" VerticalAlignment="Top" Width="75" Click="btnFechar_Click"/>
                 </Grid>
             </TabItem>
             <TabItem Header="Pessoa">
@@ -43,7 +50,7 @@
                     <Button x:Name="btnEditar" Content="Editar" HorizontalAlignment="Left" Height="32" Margin="91,10,0,0" VerticalAlignment="Top" Width="68" Click="btnEditar_Click" Grid.ColumnSpan="2"/>
                     <Button x:Name="btnSalvar" Content="Salvar" HorizontalAlignment="Left" Margin="44,10,0,0" VerticalAlignment="Top" Height="32" Width="71" Click="btnSalvar_Click" Grid.Column="1"/>
                     <Button x:Name="btnExcluir" Content="Excluir" HorizontalAlignment="Left" Height="32" Margin="120,10,0,0" VerticalAlignment="Top" Width="71" Click="btnExcluir_Click" Grid.Column="1"/>
-                    <Button x:Name="btnNovoPedido" Content="Novo Pedido" HorizontalAlignment="Left" Height="32" Margin="288,10,0,0" VerticalAlignment="Top" Width="114" Grid.Column="1"/>
+                    <Button x:Name="btnNovoPedido" Content="Novo Pedido" HorizontalAlignment="Left" Height="32" Margin="207,10,0,0" VerticalAlignment="Top" Width="114" Grid.Column="1"/>
                     <TextBox x:Name="txtNome" HorizontalAlignment="Left" Margin="70,99,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="225" Grid.ColumnSpan="2"/>
                     <TextBlock x:Name="txtBlockId" HorizontalAlignment="Left" Margin="75,66,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top" Width="215" Grid.ColumnSpan="2"/>
                     <TextBox x:Name="txtCPF" HorizontalAlignment="Left" Margin="234,99,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="107" RenderTransformOrigin="0.48,0.431" Grid.Column="1"/>
@@ -79,6 +86,7 @@
                         </Label.RenderTransform>
                     </Label>
                     <TextBox x:Name="txtEndereco" HorizontalAlignment="Left" Margin="70,125,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="391" Height="19" Grid.ColumnSpan="2"/>
+                    <Button x:Name="btnFecharPessoa" Grid.Column="1" Content="Fechar" HorizontalAlignment="Left" Height="32" Margin="341,10,0,0" VerticalAlignment="Top" Width="72" Click="btnFecharPessoa_Click"/>
                 </Grid>
             </TabItem>
             <TabItem Header="Pedidos">
@@ -88,15 +96,16 @@
                         <ColumnDefinition Width="8*"/>
                         <ColumnDefinition Width="473*"/>
                     </Grid.ColumnDefinitions>
-                    <DataGrid x:Name="DataGridListaPedidos" HorizontalAlignment="Left" Height="214" Margin="22,48,0,0" VerticalAlignment="Top" Width="503"  ItemsSource="{Binding ActualHeight, ElementName=DataGridListaPessoas, Mode=OneWay}" MouseDoubleClick="DataGridListaPessoas_MouseDoubleClick" SelectionMode="Single" CanUserAddRows="False" Grid.ColumnSpan="3" >
+                    <DataGrid x:Name="DataGridListaPedidos" HorizontalAlignment="Left" Height="214" Margin="22,48,0,0" VerticalAlignment="Top" Width="503"  ItemsSource="{Binding ActualHeight, ElementName=DataGridListaPessoas, Mode=OneWay}" SelectionMode="Single" CanUserAddRows="False" Grid.ColumnSpan="3" MouseDoubleClick="DataGridListaPedidos_MouseDoubleClick" AutoGenerateColumns="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="Data Venda" Width="100"/>
-                            <DataGridTextColumn Header="Valor Total" Width="100"/>
-                            <DataGridTextColumn Header="Forma de Pagamento" Width="150"/>
-                            <DataGridTextColumn Header="Status" Width="120"/>
+                            <DataGridTextColumn  Header="Pedido Id" Width="100" Binding="{Binding Id}"/>
+                            <DataGridTextColumn  Header="Data Venda" Width="100" Binding="{Binding DataVenda}"/>
+                            <DataGridTextColumn Header="Valor Total" Width="100" Binding="{Binding ValorTotal}"/>
+                            <DataGridTextColumn Header="Forma de Pagamento" Width="150" Binding="{Binding FormaPagamento}"/>
+                            <DataGridTextColumn Header="Status" Width="120" Binding="{Binding Status}"/>
                         </DataGrid.Columns>
                     </DataGrid>
-                    <Button x:Name="btnVoltar" Content="Voltar" HorizontalAlignment="Left" Margin="366,10,0,0" VerticalAlignment="Top" Width="88" Grid.Column="2" Height="33" />
+                    <Button x:Name="btnFecharPedido" Content="Fechar" HorizontalAlignment="Left" Margin="366,10,0,0" VerticalAlignment="Top" Width="88" Grid.Column="2" Height="33" Click="btnFecharPedido_Click" />
                     <Button x:Name="btnNovoPedidoTab" Grid.Column="2" Content="Novo Pedido" HorizontalAlignment="Left" Height="33" Margin="246,10,0,0" VerticalAlignment="Top" Width="115" Click="btnNovoPedidoTab_Click"/>
                 </Grid>
             </TabItem>

@@ -1,0 +1,16 @@
+[
+  {
+    "PedidoId": 1,
+    "ProdutoId": 1,
+    "Quantidade": 1,
+    "Valor_Unitario": 1.0,    
+    "Valor_Total": 10.0
+  },
+  {
+    "PedidoId": 1,
+    "ProdutoId": 2,
+    "Quantidade": 2,
+    "Valor_Unitario": 2.0,
+    "Valor_Total": 30.0
+  }
+]

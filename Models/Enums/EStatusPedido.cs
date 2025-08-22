@@ -8,10 +8,10 @@ namespace WpfApp.Models.Enums
 {
     public enum EStatusPedido
     {
-        Pendente = 1,
-        Pago = 2,
-        Enviado = 3,
-        Recebido = 4
+        Pendente = 0,
+        Pago = 1,
+        Enviado = 2,
+        Recebido = 3
     }
 
     

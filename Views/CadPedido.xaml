@@ -5,17 +5,17 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp.Views"
         mc:Ignorable="d"
-        Title="CadPedido" Height="442" Width="643">
+        Title="CadPedido" Height="456" Width="643" WindowStartupLocation="CenterScreen">
     <Grid Margin="0,0,0,-6">
         <Label Content="ID Pedido" HorizontalAlignment="Left" Margin="15,72,0,0" VerticalAlignment="Top"/>
-        <TextBlock HorizontalAlignment="Left" Margin="21,93,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top" RenderTransformOrigin="0.46,-0.833"/>
+        <TextBlock x:Name="txtPessoaId" HorizontalAlignment="Left" Margin="91,93,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top" RenderTransformOrigin="0.46,-0.833"/>
         <Label Content="Pessoa" HorizontalAlignment="Left" Margin="82,72,0,0" VerticalAlignment="Top"/>
-        <Label Content="..." HorizontalAlignment="Left" Margin="87,88,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.524,0.528"/>
-        <TextBlock HorizontalAlignment="Left" Margin="375,93,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top"/>
+        <Label x:Name="lblNomePessoa" Content="..." HorizontalAlignment="Left" Margin="145,88,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.524,0.528" Width="203"/>
+        <TextBlock x:Name="txtDataVenda" HorizontalAlignment="Left" Margin="364,93,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top"/>
         <Label Content="Data Venda" HorizontalAlignment="Left" Margin="353,70,0,0" VerticalAlignment="Top"/>
         <Label Content="Valor Total R$" HorizontalAlignment="Left" Margin="429,70,0,0" VerticalAlignment="Top"/>
-        <Label Content="0,00" HorizontalAlignment="Left" Margin="479,90,0,0" VerticalAlignment="Top"/>
-        <DataGrid x:Name="DataGridListaProdutos" HorizontalAlignment="Center" Height="176" VerticalAlignment="Top" Width="600"  ItemsSource="{Binding ActualHeight, ElementName=DataGridListaPessoas, Mode=OneWay}" SelectionMode="Single" CanUserAddRows="False" RenderTransformOrigin="0.5,0.5" Margin="0,187,0,0" >
+        <Label x:Name="lblValorTotal" Content="0,00" HorizontalAlignment="Left" Margin="479,90,0,0" VerticalAlignment="Top"/>
+        <DataGrid x:Name="DataGridListaPedidosProdutos" HorizontalAlignment="Center" Height="193" VerticalAlignment="Top" Width="600"  ItemsSource="{Binding ActualHeight, ElementName=DataGridListaPessoas, Mode=OneWay}" SelectionMode="Single" CanUserAddRows="False" RenderTransformOrigin="0.5,0.5" Margin="0,170,0,0" AutoGenerateColumns="False">
             <DataGrid.RenderTransform>
                 <TransformGroup>
                     <ScaleTransform/>
@@ -25,24 +25,25 @@
                 </TransformGroup>
             </DataGrid.RenderTransform>
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Id Produto" Width="80"/>
-                <DataGridTextColumn Header="Produto" Width="200"/>
-                <DataGridTextColumn Header="Qtde" Width="60"/>
-                <DataGridTextColumn Header="Valor Unitário" Width="90"/>
-                <DataGridTextColumn Header="Total" Width="90"/>
+                <DataGridTextColumn Header="Id Produto" Width="80" Binding="{Binding ProdutoId}"/>
+                <DataGridTextColumn Header="Produto" Width="200" Binding="{Binding NomeProduto}"/>
+                <DataGridTextColumn Header="Qtde" Width="60" Binding="{Binding Quantidade}"/>
+                <DataGridTextColumn Header="Valor Unitário" Width="90" Binding="{Binding Valor_Unitario}"/>
+                <DataGridTextColumn Header="Total" Width="90" Binding="{Binding Valor_Total}"/>
             </DataGrid.Columns>
         </DataGrid>
         <ComboBox x:Name="cmbFormaPagamento" HorizontalAlignment="Left" Margin="364,129,0,0" VerticalAlignment="Top" Width="258"/>
         <Label Content="Forma de Pagamento" HorizontalAlignment="Left" Margin="235,125,0,0" VerticalAlignment="Top"/>
         <ComboBox x:Name="cmbStatus" HorizontalAlignment="Left" Height="22" Margin="528,97,0,0" VerticalAlignment="Top" Width="94"/>
         <Label Content="Status" HorizontalAlignment="Left" Margin="580,70,0,0" VerticalAlignment="Top"/>
-        <Button Content="Salvar" HorizontalAlignment="Left" Margin="21,10,0,0" VerticalAlignment="Top" Click="Button_Click" Width="89" Height="35"/>
-        <Button Content="P" HorizontalAlignment="Center" Margin="0,46,0,0" VerticalAlignment="Top"/>
-        <Button Content="Cancelar" HorizontalAlignment="Left" Margin="115,10,0,0" VerticalAlignment="Top" Width="95" Click="Button_Click_1" Height="35"/>
+        <Button Content="Salvar" HorizontalAlignment="Left" Margin="21,10,0,0" VerticalAlignment="Top"  Width="89" Height="35"/>
+        <Button x:Name="btnEscolherPessoa" Content="Escolher" HorizontalAlignment="Left" Margin="133,71,0,0" VerticalAlignment="Top" Width="54" Height="22" Click="btnEscolherPessoa_Click"/>
+        <Button Content="Cancelar" HorizontalAlignment="Left" Margin="115,10,0,0" VerticalAlignment="Top" Width="95"  Height="35"/>
         <Button x:Name="btnFechar" Content="Fechar" HorizontalAlignment="Left" Margin="528,10,0,0" VerticalAlignment="Top" Width="94" Click="btnFechar_Click" Height="35"/>
         <Button x:Name="btnNovoProduto" Content="Novo" HorizontalAlignment="Left" Margin="22,379,0,0" VerticalAlignment="Top" Width="96" Click="btnNovoProduto_Click" Height="34"/>
-        <Button Content="Excluir" HorizontalAlignment="Left" Margin="124,379,0,0" VerticalAlignment="Top" Width="90" Height="34"/>
-        <Button Content="Alterar" HorizontalAlignment="Left" Margin="218,379,0,0" VerticalAlignment="Top" Click="Button_Click_2" Width="100" Height="34"/>
+        <Button Content="Excluir" HorizontalAlignment="Left" Margin="124,379,0,0" VerticalAlignment="Top" Width="90" Height="34" Click="Button_Click"/>
+        <Button Content="Alterar" HorizontalAlignment="Left" Margin="218,379,0,0" VerticalAlignment="Top"  Width="100" Height="34"/>
+        <TextBlock x:Name="txtPedidoId" HorizontalAlignment="Left" Margin="22,92,0,0" TextWrapping="Wrap" Text="TextBlock" VerticalAlignment="Top"/>
 
     </Grid>
 </Window>

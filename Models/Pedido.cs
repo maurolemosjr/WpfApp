@@ -18,6 +18,8 @@ namespace WpfApp.Models
 
         public Pessoa Pessoa { get; private set; }
 
+        public DateTime DataVenda { get; private set; }
+
         public decimal Valor_Total { get; private set; }
         public EFormaPagamentoPedido FormaPagamento { get; private set; } = EFormaPagamentoPedido.Nenhum;
 

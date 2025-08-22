@@ -73,8 +73,21 @@ namespace WpfApp.Services
                 }
 
             }
-            return listaPessoas;              
+            return listaPessoas;          
             
+        }
+
+        // Busca a Pessoa Por Id
+        public ViewModelPessoaGrid ObterPessoaPorId(int PessoaId)
+        {
+
+            ViewModelPessoaGrid Pessoa;
+            Pessoa = new ViewModelPessoaGrid();
+
+            Pessoa = ObterListaPessoas().Where(p => p.Id == PessoaId).FirstOrDefault();            
+
+            return Pessoa;
+
         }
 
         // Cria novo código para a Sequencia Pessoa e salva a última sequencia

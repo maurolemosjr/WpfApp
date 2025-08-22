@@ -30,6 +30,7 @@ namespace WpfApp.Views
         public PedidoService pedidoService { get; set; }
         public CadPessoa()
         {
+            // Cria os Serviços para Utilização dos Metodos 
             pessoaService = new PessoaService();
             pedidoService = new PedidoService();
 
@@ -63,13 +64,15 @@ namespace WpfApp.Views
 
             TabControlCadastro.SelectedIndex = 1;
             txtNome.Focus();
-
-            DataGridListaPedidos.Columns.Clear();
+         
             DataGridListaPedidos.ItemsSource = pedidoService.ObterListaPedidos(pessoaSelecionada.Id);
+            
+
         }
 
         private void HabilitaDesabilitaCamposCadastro(bool habilita=true)
-        {            
+        {     
+            // Metodo para Habilitar e Desabilitar os Controles de Tela
             txtBlockId.IsEnabled = habilita;
             txtNome.IsEnabled = habilita;
             txtCPF.IsEnabled = habilita;    
@@ -98,6 +101,7 @@ namespace WpfApp.Views
 
         private void LimparCamposCadastro()
         {
+            // Limpa os Campos
             txtNomeFiltro.Text = "";
             txtCPFFiltro.Text = "";
             txtBlockId.Text = "";
@@ -107,13 +111,16 @@ namespace WpfApp.Views
         }
         private void FormCadPessoa_Initialized(object sender, EventArgs e)
         {
+           // Limpa os Campos e Hibilita os Controles e Carrega
             LimparCamposCadastro();
             HabilitaDesabilitaCamposCadastro(false);
+            // Carrega os Registros Existe
             CarregarGrid();
         }
 
         private void Button_ClickNovo(object sender, RoutedEventArgs e)
         {
+            // Seleciona a Aba para Cadastrar a Pessoa e Habilita os controles / Cria o Novo Código da Pessoa
             TabControlCadastro.SelectedIndex = 1;
             HabilitaDesabilitaCamposCadastro();
             txtBlockId.Text = Convert.ToString(pessoaService.NovoCodigoPessoa());
@@ -124,6 +131,7 @@ namespace WpfApp.Views
   
         private void btnSalvar_Click(object sender, RoutedEventArgs e)
         {
+            // Salva a Pessoa no Arquivo
             var pessoaViewModel = new ViewModelPessoaGrid();
             pessoaViewModel.Id = Convert.ToInt32(txtBlockId.Text);
             pessoaViewModel.Nome = txtNome.Text;
@@ -192,18 +200,52 @@ namespace WpfApp.Views
 
         private void btnEditar_Click(object sender, RoutedEventArgs e)
         {            
+            // Habilita os Controles para Edição
             HabilitaDesabilitaCamposCadastro();
         }
 
         private void btnIncluir_Click(object sender, RoutedEventArgs e)
         {
+           // Reaproveitamento de código / Executa o metodo do Evento Click do Botão Novo
             btnNovo.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         }
 
         private void btnNovoPedidoTab_Click(object sender, RoutedEventArgs e)
         {
-            CadPedido CadPedidoWindow = new CadPedido();
+            // Cria Window de Pedido e Abre para Lançar o Pedido
+            CadPedido CadPedidoWindow = new CadPedido(Convert.ToInt32(txtBlockId.Text),-1);
+            
             CadPedidoWindow.Show();
+        }
+
+        private void btnFechar_Click(object sender, RoutedEventArgs e)
+        {
+            // Fecha a Tela
+            this.Close();
+        }
+
+        private void btnFecharPessoa_Click(object sender, RoutedEventArgs e)
+        {
+            // Fecha a Tela
+            this.Close();
+        }
+
+        private void btnFecharPedido_Click(object sender, RoutedEventArgs e)
+        {
+            // Fecha a Tela
+            this.Close();
+        }
+
+        private void DataGridListaPedidos_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            // Verifica se há uma linha selecionada
+            if (DataGridListaPedidos.SelectedItem is ViewModelPedidoGrid pedidoSelecionada)
+            {
+                // Cria Window de Pedido e Abre para Lançar o Pedido
+                CadPedido CadPedidoWindow = new CadPedido(-1, pedidoSelecionada.Id);
+
+                CadPedidoWindow.Show();
+            }
         }
     }
 }
